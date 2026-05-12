@@ -1,6 +1,5 @@
 import SwiftUI
 
-/// Экран «Статистика» (макет по Figma). Фон вкладки — в `RootShellView`.
 struct StatisticsScreenView: View {
     @AppStorage(AppStorageKeys.statTotalSessions) private var totalSessions = 0
     @AppStorage(AppStorageKeys.statRecordNoDefrost) private var recordNoDefrost = 0
@@ -20,7 +19,7 @@ struct StatisticsScreenView: View {
     private let pinkAccent = Color(red: 1, green: 4 / 255, blue: 201 / 255)
     private let blueAccent = Color(red: 0, green: 102 / 255, blue: 1)
 
-    /// Высота блока графика.
+    
     private let chartBlockHeight: CGFloat = 188
 
     private let achievementRowHeight: CGFloat = 66
@@ -112,7 +111,7 @@ struct StatisticsScreenView: View {
         }
     }
 
-    // MARK: - Top stats
+   
 
     private var statCardsRow: some View {
         HStack(spacing: 0) {
@@ -189,7 +188,7 @@ struct StatisticsScreenView: View {
         .frame(width: width, height: 70)
     }
 
-    // MARK: - Chart
+  
 
     private func chartBlock(scores: [Int]) -> some View {
         ZStack(alignment: .topLeading) {
@@ -212,8 +211,7 @@ struct StatisticsScreenView: View {
         .frame(width: 350, height: chartBlockHeight)
     }
 
-    // MARK: - Achievements
-
+    
     private enum AchievementTrailing {
         case checkmark
         case noneLabel
@@ -320,7 +318,7 @@ struct StatisticsScreenView: View {
     }
 }
 
-// MARK: - Chart overlay (сетка + линия + подписи осей)
+
 
 private struct SessionScoresLineChartOverlay: View {
     let scores: [Int]

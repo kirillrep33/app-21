@@ -3,7 +3,7 @@ import SwiftUI
 struct RootShellView: View {
     @State private var selectedTab: BottomNavigationBarView.Tab = .arena
 
-    /// Поднимает таббар выше (больше зазор до белой полоски у края экрана).
+
     private let bottomNavigationLift: CGFloat = 52
 
     var body: some View {
@@ -48,7 +48,7 @@ struct RootShellView: View {
         .ignoresSafeArea()
     }
 
-    /// Ширина полоски в духе макета 134 @ 390, масштабируется по ширине экрана.
+
     private func homeIndicatorPillWidth(screenWidth: CGFloat) -> CGFloat {
         min(max(120, 134 * (screenWidth / FigmaScreen.width)), screenWidth - 48)
     }
@@ -68,8 +68,8 @@ struct RootShellView: View {
     }
 }
 
-// MARK: - Previews
 
-#Preview("Арена и панель навигации") {
+
+#Preview {
     RootShellView()
 }

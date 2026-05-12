@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Нижняя панель навигации (Group 36). Белая полоска индикатора — в `RootShellView` у края экрана.
+
 struct BottomNavigationBarView: View {
     enum Tab: Int, CaseIterable, Identifiable {
         case arena, lab, stats, settings
@@ -45,9 +45,9 @@ struct BottomNavigationBarView: View {
             .clipped()
     }
 
-    /// Жёлтый для неактивных вкладок (как в макете, полностью непрозрачный).
+    
     private static let yellowAccent = Color(red: 1, green: 0.918, blue: 0)
-    /// Активная вкладка — акцент `#FF04C9`.
+ 
     private static let selectedTabAccent = Color(red: 1, green: 4 / 255, blue: 201 / 255)
 
     private func tabButton(_ tab: Tab, imageName: String) -> some View {

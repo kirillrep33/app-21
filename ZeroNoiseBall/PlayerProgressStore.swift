@@ -1,10 +1,10 @@
 import Foundation
 
-/// Централизованные чтение/запись `UserDefaults` для логики вне `@AppStorage`.
+
 enum PlayerProgressStore {
     private static var ud: UserDefaults { .standard }
 
-    // MARK: - Upgrades
+    
 
     static var focusRadiusLevel: Int {
         get { Int(ud.integer(forKey: AppStorageKeys.upgradeFocusRadius)) }
@@ -43,7 +43,7 @@ enum PlayerProgressStore {
         return decelerationPrices[l]
     }
 
-    // MARK: - Themes
+  
 
     static var themeNeonOwned: Bool {
         get { ud.bool(forKey: AppStorageKeys.themeNeonOwned) }
@@ -60,7 +60,7 @@ enum PlayerProgressStore {
         set { ud.set(newValue, forKey: AppStorageKeys.themeMinimalOwned) }
     }
 
-    // MARK: - Bank / stats
+
 
     static var bankPoints: Int {
         get { Int(ud.integer(forKey: AppStorageKeys.bankPoints)) }
@@ -103,7 +103,7 @@ enum PlayerProgressStore {
         return arr
     }
 
-    // MARK: - Achievements (+50 в банк при первом получении)
+ 
 
     private static func grantAchievementRewardIfNeeded(key: String, condition: Bool) {
         guard condition else { return }
@@ -132,7 +132,7 @@ enum PlayerProgressStore {
         ud.bool(forKey: key)
     }
 
-    // MARK: - Reset
+    
 
     static func resetAllProgress() {
         let keys = [

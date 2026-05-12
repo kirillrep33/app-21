@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Экран «Настройки» (макет 390×844 по Figma/CSS). Фон вкладки — в `RootShellView`.
+
 struct SettingsScreenView: View {
     @AppStorage(AppStorageKeys.settingsBgNoise) private var bgNoiseLevel = 101.0 / 300.0
     @AppStorage(AppStorageKeys.settingsFxVolume) private var fxVolumeLevel = 101.0 / 300.0
@@ -82,7 +82,7 @@ struct SettingsScreenView: View {
         .frame(width: FigmaScreen.width, height: FigmaScreen.height)
     }
 
-    // MARK: - Delete confirmation (Frame 94047 / Rectangle 17 + Group 55 + Group 58/57)
+ 
 
     private var deleteDataOverlay: some View {
         ZStack {
@@ -177,7 +177,6 @@ struct SettingsScreenView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - SOUNDS
 
     private var soundsSection: some View {
         chromePanel(height: largePanelHeight, cornerRadius: 39) {
@@ -225,7 +224,6 @@ struct SettingsScreenView: View {
         }
     }
 
-    // MARK: - VIBRATION
 
     private var vibrationSection: some View {
         chromePanel(height: largePanelHeight, cornerRadius: 39) {
@@ -265,7 +263,7 @@ struct SettingsScreenView: View {
         .padding(.horizontal, 22)
     }
 
-    // MARK: - DIFFICULTY
+   
 
     private var difficultySection: some View {
         chromePanel(height: difficultyPanelHeight, cornerRadius: 28) {
@@ -310,7 +308,7 @@ struct SettingsScreenView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - Delete
+   
 
     private var deleteScoresButton: some View {
         Button {
@@ -335,7 +333,7 @@ struct SettingsScreenView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - Chrome
+    
 
     private func chromePanel<Content: View>(height: CGFloat, cornerRadius: CGFloat, @ViewBuilder content: () -> Content) -> some View {
         HStack {
@@ -354,7 +352,7 @@ struct SettingsScreenView: View {
         }
     }
 
-    // MARK: - Slider (Frame 10 / Ellipse 21)
+   
 
     private func figmaSlider(value: Binding<Double>) -> some View {
         let trackW: CGFloat = 300
@@ -387,7 +385,7 @@ struct SettingsScreenView: View {
         )
     }
 
-    // MARK: - Actions
+    
 
     private func applyDifficulty(_ count: Int) {
         iconsTotal = count

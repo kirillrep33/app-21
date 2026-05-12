@@ -1,16 +1,16 @@
 import CoreGraphics
 import Foundation
 
-// MARK: - Визуальная тема иконок (лаборатория → арена)
+
 
 enum ActiveVisualTheme: String, CaseIterable, Codable {
-    /// Сток: ассеты `a-1` … `a-10`.
+  
     case standard
-    /// Неон: `b-1` … `b-10` (при покупке темы).
+ 
     case neon
-    /// Монохром: `c-1` … `c-10`.
+  
     case monochrome
-    /// Минимализм: те же слоты, что и сток (`a-1` … `a-10`).
+ 
     case minimalism
 
     init(stored: String) {
@@ -18,7 +18,6 @@ enum ActiveVisualTheme: String, CaseIterable, Codable {
     }
 }
 
-// MARK: - Icon definitions (ТЗ: таблица — источник правды)
 
 enum SocialBehaviorKind: Int, Codable {
     case inertia = 0
@@ -40,19 +39,19 @@ enum SocialIconKind: Int, CaseIterable, Codable, Identifiable {
 
     var id: Int { rawValue }
 
-    /// Слот 1…10 в порядке `SocialIconKind` (YouTube = 1, …, Reddit = 10).
+   
     private var iconDeckIndex: Int { rawValue + 1 }
 
-    /// Сток / минимализм: `a-1` … `a-10`.
+    
     var stockIconAssetName: String { "a-\(iconDeckIndex)" }
-    /// Неон: `b-1` … `b-10`.
+    
     var neonIconAssetName: String { "b-\(iconDeckIndex)" }
-    /// Монохром: `c-1` … `c-10`.
+   
     var monochromeIconAssetName: String { "c-\(iconDeckIndex)" }
-    /// Заморозка (`.passiveFrozen`): `off-1` … `off-10`.
+  
     var frozenIconAssetName: String { "off-\(iconDeckIndex)" }
 
-    /// Иконка для отрисовки: `off-*` при заморозке; иначе набор по `activeVisualTheme`.
+   
     func resolvedIconAssetName(activeVisualTheme: ActiveVisualTheme, passiveFrozen: Bool) -> String {
         if passiveFrozen {
             return frozenIconAssetName
@@ -67,7 +66,7 @@ enum SocialIconKind: Int, CaseIterable, Codable, Identifiable {
         }
     }
 
-    /// Базовая скорость, px/s (Figma-пространство).
+ 
     var baseSpeed: CGFloat {
         switch self {
         case .youtube: return 250
@@ -83,7 +82,7 @@ enum SocialIconKind: Int, CaseIterable, Codable, Identifiable {
         }
     }
 
-    /// Время до начала таяния после заморозки, сек.
+   
     var thawDelaySeconds: TimeInterval {
         switch self {
         case .youtube: return 20
@@ -107,7 +106,7 @@ enum SocialIconKind: Int, CaseIterable, Codable, Identifiable {
         }
     }
 
-    /// Множитель скорости при удержании кольцом: общий случай 50%; YouTube — 30% (замедление на 70%).
+    
     var captureSpeedMultiplier: CGFloat {
         switch self {
         case .youtube: return 0.3
@@ -116,13 +115,13 @@ enum SocialIconKind: Int, CaseIterable, Codable, Identifiable {
     }
 }
 
-// MARK: - Пирамида (стартовые центры в координатах Figma 390×844)
+
 
 enum ArenaLayout {
     static let iconWidth: CGFloat = 60
     static let iconHeight: CGFloat = 59
 
-    /// Центры 10 ячеек (как в макете `ArenaScreenView`).
+    
     static let pyramidCenters: [CGPoint] = {
         let cx = FigmaScreen.width / 2
         func pt(_ dx: CGFloat, top: CGFloat) -> CGPoint {
@@ -142,7 +141,7 @@ enum ArenaLayout {
         ]
     }()
 
-    /// Поле отскоков: под HUD, над зоной кольца и таббаром.
+   
     static let playBounds: CGRect = {
         CGRect(x: 12, y: 125, width: FigmaScreen.width - 24, height: 520)
     }()
@@ -153,7 +152,7 @@ enum ArenaLayout {
     static let focusRingBaseRadius: CGFloat = 38.5
 }
 
-// MARK: - Итог сессии
+
 
 struct SessionScoreBreakdown: Equatable {
     var basePoints: Int
@@ -161,7 +160,7 @@ struct SessionScoreBreakdown: Equatable {
     var defrostCount: Int
     var finalPoints: Int
 
-    /// База × 1.5 при отсутствии разморозок × 0.9^число разморозок, целое вниз.
+   
     static func compute(frozenCount: Int, defrostCount: Int) -> SessionScoreBreakdown {
         let base = max(0, frozenCount)
         let clean = defrostCount == 0

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Экран «Лаборатория» (улучшения и темы), макет 390×844 по Figma. Фон экрана — в `RootShellView`.
+
 struct LaboratoryScreenView: View {
     @AppStorage(AppStorageKeys.bankPoints) private var bankPoints = 0
     @AppStorage(AppStorageKeys.upgradeFocusRadius) private var focusRadiusUD = 0
@@ -184,11 +184,11 @@ struct LaboratoryScreenView: View {
     }
 
     private func beginPurchase(title: String, price: Int, action: @escaping () -> Void) {
-        // Без всплывающего подтверждения: просто применяем покупку сразу.
+
         action()
     }
 
-    // MARK: - Balance
+
 
     private var balancePill: some View {
         HStack {
@@ -231,7 +231,7 @@ struct LaboratoryScreenView: View {
             .padding(.horizontal, 14)
     }
 
-    // MARK: - Improvement row
+  
 
     private func improvementCard(
         height: CGFloat,
@@ -306,7 +306,7 @@ struct LaboratoryScreenView: View {
         }
     }
 
-    // MARK: - Theme row
+
 
     private func themeCard(
         title: String,

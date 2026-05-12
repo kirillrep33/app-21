@@ -1,13 +1,12 @@
 import SwiftUI
 
-/// Макет из Figma: 390×844.
+
 enum FigmaScreen {
     static let width: CGFloat = 390
     static let height: CGFloat = 844
 }
 
-/// Градиентный фон для вкладок, где полноэкранный PNG из Figma уже содержит нарисованный UI:
-/// подкладывать такой ассет под SwiftUI-вёрстку нельзя — получается «двойной» интерфейс.
+
 struct FigmaSecondaryTabBackground: View {
     var body: some View {
         LinearGradient(

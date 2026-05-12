@@ -3,7 +3,7 @@ import CoreGraphics
 import Foundation
 import SwiftUI
 
-// MARK: - Chip
+
 
 enum ChipPhase: Equatable {
     case moving
@@ -23,7 +23,7 @@ struct ArenaChip: Identifiable, Equatable {
     var nextJerkIn: TimeInterval
 }
 
-// MARK: - Controller
+
 
 @MainActor
 final class ArenaGameController: ObservableObject {
@@ -39,9 +39,9 @@ final class ArenaGameController: ObservableObject {
     @Published var ringPosition: CGPoint = CGPoint(x: FigmaScreen.width / 2, y: 560)
     @Published private(set) var entropySegments: Int = 0
     @Published private(set) var masterFocusStreak: Int = 0
-    /// Палец на экране — прогресс захвата копится только при `true`.
+   
     @Published private(set) var isFingerOnScreen = false
-    /// Единственная «цель» касания (ближайшая к кольцу), пока палец не отпущен.
+    
     @Published private(set) var capturePressLockChipId: UUID?
 
     private(set) var sessionDefrostCount: Int = 0
@@ -112,11 +112,11 @@ final class ArenaGameController: ObservableObject {
         GameFeedback.shared.stopAmbientLoop()
     }
 
-    /// Синхронизация касания с `DragGesture` (арена).
+  
     func setFingerOnScreen(_ down: Bool) {
         isFingerOnScreen = down
         if down {
-            // Простое нажатие по мигающей иконке должно сразу вернуть её в "заморожено".
+          
             let ring = ringPosition
             let rHit = ringRadius + iconRadius - 2
             if let targetId = pickPrimaryOverlapTargetId(ring: ring, rHit: rHit),
@@ -162,8 +162,7 @@ final class ArenaGameController: ObservableObject {
             if case .capturing = $0.phase { return true }
             return false
         }
-        // Пока нет активного `.capturing`, "цель" должна соответствовать текущему положению кольца.
-        // Тогда клик по мигающей иконке реально превращает её в locked-цель и предотвращает разморозку.
+
         if isFingerOnScreen, !anyCapturing {
             capturePressLockChipId = pickPrimaryOverlapTargetId(ring: ring, rHit: rHit)
         }
@@ -207,7 +206,7 @@ final class ArenaGameController: ObservableObject {
         )
     }
 
-    // MARK: - Private
+    
 
     private func checkVictory() -> Bool {
         guard !chips.isEmpty else { return false }
@@ -216,7 +215,7 @@ final class ArenaGameController: ObservableObject {
             case .passiveFrozen:
                 return true
             case .thawWarning:
-                // Для тестов: мигающая цель всё ещё считаем "замороженной" до полного размораживания.
+             
                 return true
             default:
                 return false
@@ -236,10 +235,7 @@ final class ArenaGameController: ObservableObject {
         UserDefaults.standard.set(secured, forKey: AppStorageKeys.sessionPoints)
     }
 
-    /// Ближайшая к кольцу цель в зоне захвата.
-    /// Всегда отдаём приоритет мигающим (`.thawWarning`), чтобы клик по «тающей»
-    /// иконке в первую очередь спасал именно её, даже если рядом есть
-    /// чуть более близкая иконка в `.moving`.
+
     private func pickPrimaryOverlapTargetId(ring: CGPoint, rHit: CGFloat) -> UUID? {
         var bestThaw: (UUID, CGFloat)?
         var bestMoving: (UUID, CGFloat)?
@@ -341,7 +337,7 @@ final class ArenaGameController: ObservableObject {
             chips[i] = chip
 
         case .thawWarning(let b):
-            // Если палец попал по мигающей цели — сразу возвращаем её в `.passiveFrozen`.
+            
             if overlapping, isFingerOnScreen, locked {
                 chip.phase = .passiveFrozen(secondsSinceFreeze: 0)
                 chip.velocity = .zero

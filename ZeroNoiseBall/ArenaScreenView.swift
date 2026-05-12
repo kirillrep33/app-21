@@ -1,9 +1,9 @@
 import Combine
 import SwiftUI
 
-/// Экран «Арена»: HUD, сессия, кольцо фокуса, итоги.
+
 struct ArenaScreenView: View {
-    /// Переход после нажатия "TO BANK" (вкладка лаборатории — "второй экран").
+
     var onBankToLab: (() -> Void)? = nil
     @StateObject private var game = ArenaGameController()
 
@@ -16,7 +16,7 @@ struct ArenaScreenView: View {
     @AppStorage(AppStorageKeys.themeMinimalOwned) private var themeMinimalOwned = true
     @AppStorage(AppStorageKeys.activeVisualTheme) private var activeVisualThemeRaw = ActiveVisualTheme.minimalism.rawValue
 
-    /// Тема с учётом покупок: недоступная выборка падает на сток (`a-*`).
+ 
     private var effectiveActiveVisualTheme: ActiveVisualTheme {
         let chosen = ActiveVisualTheme(stored: activeVisualThemeRaw)
         switch chosen {
@@ -30,15 +30,15 @@ struct ArenaScreenView: View {
     @State private var victoryBreakdown: SessionScoreBreakdown?
     @State private var isPaused = false
 
-    /// #FF04C9 — кольцо минимализма и дуга прогресса на белом стоке.
+   
     private let captureRingPink = Color(red: 255 / 255, green: 4 / 255, blue: 201 / 255)
-    /// Неон: только дуга прогресса `#B600E4` (без белого базового кольца).
+
     private let captureRingNeonStroke = Color(red: 182 / 255, green: 0, blue: 228 / 255)
     private let captureRingNeonDiameter: CGFloat = 114
     private let pink = Color(red: 1, green: 4 / 255, blue: 201 / 255)
     private let yellow = Color(red: 1, green: 0.918, blue: 0)
     private let cursorImageSize = CGSize(width: 101, height: 152)
-    /// Верх картинки в точке касания; сдвиг всего курсора влево.
+ 
     private let cursorLeftNudge: CGFloat = 22
 
     var body: some View {
@@ -182,7 +182,7 @@ struct ArenaScreenView: View {
             }
     }
 
-    // MARK: - Session layer
+
 
     private var sessionLayer: some View {
         ZStack {
@@ -287,7 +287,7 @@ struct ArenaScreenView: View {
                 Text(verbatim: labelText)
                     .font(.audex(15))
                     .foregroundStyle(pink)
-                    /// Соседний слой с кольцом, не `VStack` — кольцо строго по центру иконки.
+                
                     .offset(y: captureTrackDiameter / 2 + 6 + 8)
             }
         }
@@ -301,7 +301,7 @@ struct ArenaScreenView: View {
         return 0
     }
 
-    /// Курсор: `image 15` только при касании; верх картинки в точке касания, сдвиг влево.
+ 
     private var focusRingLayer: some View {
         Group {
             if game.isFingerOnScreen, case .playing = game.sessionPhase, !isPaused {
@@ -319,7 +319,7 @@ struct ArenaScreenView: View {
         .allowsHitTesting(false)
     }
 
-    // MARK: - HUD
+
 
     private var hudLeft: some View {
         ZStack {
@@ -390,7 +390,7 @@ struct ArenaScreenView: View {
             .clipped()
     }
 
-    /// Палитра entropy по макету: 0…3 белый, 4…7 жёлтый `#FFF704`, 8…10 розовый `#FF04C9` (все сегменты сплошные).
+
     private func entropyBar(filled: Int) -> some View {
         let f = min(10, max(0, filled))
         let border: Color
@@ -435,7 +435,7 @@ struct ArenaScreenView: View {
         return accent.opacity(index < filled ? 1 : 0.2)
     }
 
-    // MARK: - Plinko (лобби)
+    
 
     private var pyramidIconsStatic: some View {
         Group {
@@ -446,7 +446,7 @@ struct ArenaScreenView: View {
         }
     }
 
-    /// Порядок и позиции декоративных иконок в лобби (совпадают с `SocialIconKind` / макетом пирамиды).
+   
     private enum LobbyPyramid {
         static let slots: [(kind: SocialIconKind, centerX: CGFloat, top: CGFloat)] = [
             (.youtube, 0, 184),
@@ -470,7 +470,7 @@ struct ArenaScreenView: View {
             .position(x: FigmaScreen.width / 2 + centerX, y: top + 59 / 2)
     }
 
-    // MARK: - START
+  
 
     private var startButton: some View {
         Button {
@@ -505,7 +505,7 @@ struct ArenaScreenView: View {
         .buttonStyle(.plain)
     }
 
-    // MARK: - Pause
+
 
     private var pauseButton: some View {
         Button {

@@ -2,8 +2,7 @@ import AudioToolbox
 import AVFoundation
 import UIKit
 
-/// Звук и вибрация по настройкам (`AppStorageKeys`).
-/// Бандл: `theme.mp3` — фон (луп), `vin.mp3` — победа, `button.mp3` — короткие события (клавиша). Без файла — системный щелчок.
+
 @MainActor
 final class GameFeedback {
     static let shared = GameFeedback()
@@ -16,7 +15,7 @@ final class GameFeedback {
 
     private var ambientPlayer: AVAudioPlayer?
     private var sessionConfigured = false
-    /// Разовые `AVAudioPlayer` нужно удерживать в памяти до конца трека — иначе объект сразу освобождается и звука нет.
+  
     private struct RetainedOneShot {
         let id: UUID
         let player: AVAudioPlayer
@@ -26,14 +25,14 @@ final class GameFeedback {
 
     private init() {}
 
-    // MARK: - Session / ambient
+    
 
     func configureAudioSessionIfNeeded() {
         guard !sessionConfigured else { return }
         sessionConfigured = true
         let session = AVAudioSession.sharedInstance()
         do {
-            /// `.playback` + `mixWithOthers`: фон (theme) и короткие FX (button / vin) одновременно слышны.
+        
             try session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
             try session.setActive(true, options: [])
         } catch {
@@ -41,7 +40,7 @@ final class GameFeedback {
         }
     }
 
-    /// Фон: луп `theme.mp3` (или запасной `znb_ambient_loop`), громкость — слайдер *Background noise level*.
+    
     func syncAmbientLoop(shouldPlay: Bool) {
         configureAudioSessionIfNeeded()
         let vol = Self.bgVolume()
@@ -81,14 +80,12 @@ final class GameFeedback {
         ambientPlayer = nil
     }
 
-    // MARK: - FX (громкость — слайдер «Effect volume»)
 
-    /// Звук нажатия по кнопкам и плашкам UI (`button.mp3`).
     func playButtonTap() {
         playFx(base: Bundled.button, fallbackSystemSound: 1104)
     }
 
-    /// Хаптик при старте матча из контроллера (звук клавиши — в `Button` на арене / результатах).
+ 
     func playSessionStartHapticsOnly() {
         hapticMelting()
     }
@@ -128,7 +125,7 @@ final class GameFeedback {
         hapticSeizure()
     }
 
-    // MARK: - Private
+   
 
     private func playFx(base: String, fallbackSystemSound: SystemSoundID) {
         let v = Self.fxVolume()

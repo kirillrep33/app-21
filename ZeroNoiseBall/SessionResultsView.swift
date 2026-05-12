@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// Экран итогов сессии (Frame 94052, 390×844 по Figma/CSS).
+
 struct SessionResultsView: View {
     let breakdown: SessionScoreBreakdown
     let onBank: () -> Void
     let onAgain: () -> Void
 
     private let pink = Color(red: 1, green: 4 / 255, blue: 201 / 255)
-    private let breakdownText = Color(red: 1, green: 112 / 255, blue: 224 / 255) // #FF70E0
+    private let breakdownText = Color(red: 1, green: 112 / 255, blue: 224 / 255)
     private let panelFill = Color(red: 12 / 255, green: 8 / 255, blue: 42 / 255)
 
     private var scoreGradient: LinearGradient {
@@ -49,11 +49,11 @@ struct SessionResultsView: View {
 
     var body: some View {
         ZStack(alignment: .top) {
-            // Rectangle 13 — затемнение арены
+        
             Color.black.opacity(0.8)
                 .frame(width: FigmaScreen.width, height: FigmaScreen.height)
 
-            // Group 13: декоративный корпус 391×586 (image 20 + image 21 по макету)
+        
             sessionResultsCardShell
                 .frame(width: 391, height: 586)
                 .offset(y: 129)
@@ -95,7 +95,7 @@ struct SessionResultsView: View {
         .frame(width: FigmaScreen.width, height: FigmaScreen.height)
     }
 
-    // MARK: - Каркас карточки (аналог image 20 / 21)
+ 
 
     private var sessionResultsCardShell: some View {
         ZStack {
@@ -135,7 +135,7 @@ struct SessionResultsView: View {
         }
     }
 
-    // MARK: - Group 17
+
 
     private var sessionResultsHeader: some View {
         ZStack {
@@ -152,7 +152,7 @@ struct SessionResultsView: View {
         }
     }
 
-    // MARK: - Крупный счёт (двойной слой + blur)
+    
 
     private var scoreGlowStack: some View {
         let value = "\(breakdown.finalPoints)"
@@ -168,7 +168,7 @@ struct SessionResultsView: View {
         }
     }
 
-    // MARK: - Group 16
+
 
     private var breakdownStrip: some View {
         ZStack {
@@ -214,7 +214,6 @@ struct SessionResultsView: View {
         )
     }
 
-    // MARK: - Кнопки (Group 14 / 15)
 
     private var toBankButton: some View {
         Button(action: {
